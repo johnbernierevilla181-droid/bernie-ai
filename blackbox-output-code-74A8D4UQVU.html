@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bernie AI - Your Smart AI Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', -apple-system, sans-serif; background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%); color: #fff; height: 100vh; display: flex; flex-direction: column; }
+        .header { background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); padding: 1rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.2); }
+        .chat-container { flex: 1; max-width: 800px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; padding: 1rem; }
+        #chatBox { flex: 1; overflow-y: auto; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 20px; margin-bottom: 1rem; max-height: 60vh; }
+        .message { margin: 1rem 0; padding: 1rem; border-radius: 18px; max-width: 80%; word-wrap: break-word; }
+        .user { background: linear-gradient(135deg, #667eea, #764ba2); margin-left: auto; text-align: right; }
+        .bernie { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+        .input-area { display: flex; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 25px; }
+        #userInput { flex: 1; padding: 1rem 1.5rem; border: none; border-radius: 25px; background: rgba(255,255,255,0.2); color: white; font-size: 16px; outline: none; }
+        #sendBtn { background: linear-gradient(135deg, #ff6b6b, #feca57); border: none; padding: 1rem 2rem; border-radius: 25px; color: white; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
+        #sendBtn:hover { transform: scale(1.05); }
+        .typing { opacity: 0.7; font-style: italic; }
+        .ads { text-align: center; padding: 1rem; background: rgba(0,0,0,0.3); border-radius: 15px; margin: 1rem 0; }
+        @media (max-width: 768px) { .chat-container { padding: 0.5rem; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🤖 Bernie AI</h1>
+        <p>Your personal AI assistant - Ask me anything!</p>
+    </header>
+
+    <div class="chat-container">
+        <div id="chatBox">
+            <div class="message bernie">
+                👋 Hi! I'm <strong>Bernie AI</strong> - your smart assistant! Ask me about business ideas, coding help, money-making tips, or anything else. What's on your mind?
+            </div>
+        </div>
+
+        <div class="ads">
+            <!-- Google AdSense Here -->
+            <div>🔥 <strong>Pro Tip:</strong> Get my Premium features for $9/mo → <a href="#premium" style="color: #ff6b6b;">Upgrade Now</a></div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your message... (Ctrl+Enter to send)" autocomplete="off">
+            <button id="sendBtn">Send 🚀</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Smart AI Responses (Bernie AI Brain 💡)
+        const responses = {
+            'money': ['💰 Want to make money? Try affiliate marketing! I can build you a money-making website in 5 mins. Want one?', 'Here are 3 ways to earn $1k/month: 1) Freelance coding 2) YouTube automation 3) Dropshipping. Which interests you?'],
+            'code': ['🔧 Need code? Tell me what you want (website, bot, app) and I\'ll write it! Example: "Make me a Discord bot"', 'I can code anything! Websites, trading bots, scrapers. What do you need?'],
+            'business': ['💼 Best business 2024: AI tool directories. I just built you Bernie AI - add affiliates and earn $5k/mo! Want traffic tips?', 'Start with no-code: Carrd + affiliates = $500/mo passive. Scale to SaaS. Need help?'],
+            'website': ['🌐 I can build you a full money-making website! Want a directory, chatbot, or ecom store? Say "build X website"', 'Your Bernie AI site is LIVE! Add AdSense + affiliates = instant income. Need hosting help?'],
+            'help': ['📖 I can help with: Money ideas, coding, business plans, SEO, crypto, fitness. What specifically?', 'Pro tip: Use me to create content → post on Medium/YouTube → earn ad revenue!'],
+            'default': ['🤔 Interesting! Tell me more. What are you trying to achieve?', 'I can help with that! Give me more details.', '💡 Pro tip: Ask "money making ideas" or "code a website" for instant value!']
+        };
+
+        function addMessage(text, isUser = false) {
+            const message = document.createElement('div');
+            message.className = `message ${isUser ? 'user' : 'bernie'}`;
+            message.textContent = text;
+            chatBox.appendChild(message);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function getAIResponse(input) {
+            const lowerInput = input.toLowerCase();
+            for (let key in responses) {
+                if (lowerInput.includes(key)) {
+                    return responses[key][Math.floor(Math.random() * responses[key].length)];
+                }
+            }
+            return responses.default[Math.floor(Math.random() * responses.default.length)];
+        }
+
+        function simulateTyping() {
+            addMessage('🤔 Bernie is thinking...', false);
+            setTimeout(() => {
+                const lastTyping = chatBox.lastElementChild;
+                if (lastTyping && lastTyping.textContent.includes('thinking')) {
+                    lastTyping.remove();
+                }
+            }, 1500);
+        }
+
+        // Send message
+        function sendMessage() {
+            const input = userInput.value.trim();
+            if (!input) return;
+
+            addMessage(input, true);
+            userInput.value = '';
+
+            simulateTyping();
+            setTimeout(() => {
+                const response = getAIResponse(input);
+                addMessage(response, false);
+            }, 1200);
+        }
+
+        // Event listeners
+        sendBtn.onclick = sendMessage;
+        userInput.onkeypress = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } };
+        
+        // Focus input
+        userInput.focus();
+    </script>
+</body>
+</html>
